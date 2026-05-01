@@ -5,13 +5,9 @@
       <default><![CDATA[['<Super><Alt>o']]]></default>
       <summary>Toggle Click-Through</summary>
     </key>
-    <key name="url" type="s">
-      <default>'https://www.google.com'</default>
-      <summary>URL del navegador overlay</summary>
-    </key>
-    <key name="opacity" type="d">
-      <default>1.0</default>
-      <summary>Opacidad del navegador</summary>
+    <key name="windows-data" type="s">
+      <default>'[{"id":"win_1","url":"https://www.google.com","opacity":1.0,"visible":true}]'</default>
+      <summary>JSON Data of Windows</summary>
     </key>
   </schema>
 </schemalist>
