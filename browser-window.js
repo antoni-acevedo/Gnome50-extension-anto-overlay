@@ -52,11 +52,14 @@ let webSettings = new WebKit2.Settings();
 webSettings.set_user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");
 let webView = new WebKit2.WebView({ settings: webSettings });
 window.add(webView);
+
 window.show_all();
 updateVisuals(false);
 
 let currentUrl = '';
 let isInteractiveGlobal = false;
+let currentVisible = true;
+let currentOpacity = 1.0;
 
 function applySettings(settings) {
     try {
@@ -64,22 +67,25 @@ function applySettings(settings) {
         let myConfig = data.find(w => w.id === winId);
         
         if (!myConfig) {
-            // Si ya no estoy en el array, me destruyo
             Gtk.main_quit();
             return;
         }
 
-        window.set_opacity(myConfig.opacity !== undefined ? myConfig.opacity : 1.0);
+        currentOpacity = myConfig.opacity !== undefined ? myConfig.opacity : 1.0;
+        currentVisible = myConfig.visible !== false;
+        
+        if (currentVisible) {
+            window.set_opacity(currentOpacity);
+            setClickThrough(!isInteractiveGlobal); // Re-aplicar el estado global actual
+        } else {
+            window.set_opacity(0.0);
+            window.input_shape_combine_region(new Cairo.Region()); // Forzar modo fantasma si está oculta
+        }
         
         if (myConfig.url && myConfig.url !== currentUrl) {
             currentUrl = myConfig.url;
             webView.load_uri(currentUrl);
         }
-
-        let visible = myConfig.visible !== false;
-        if (visible && !window.get_visible()) window.show();
-        if (!visible && window.get_visible()) window.hide();
-        
     } catch(e) {}
 }
 
@@ -94,6 +100,14 @@ if (schemaDir) {
 }
 
 function setClickThrough(enabled) {
+    isInteractiveGlobal = !enabled;
+    
+    // Si la ventana está oculta (opacity 0), NO puede volverse interactiva (verde) ni atrapar clicks.
+    if (!currentVisible) {
+        window.input_shape_combine_region(new Cairo.Region());
+        return;
+    }
+
     if (enabled) {
         window.input_shape_combine_region(new Cairo.Region());
         updateVisuals(false);
@@ -104,6 +118,7 @@ function setClickThrough(enabled) {
 }
 
 GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
+    // Al iniciar, forzamos click-through (fondo)
     setClickThrough(true);
     return false;
 });

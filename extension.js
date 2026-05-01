@@ -167,7 +167,13 @@ export default class OverlayClickExtension extends Extension {
 
     _applyWindowHacks() {
         let windowActors = global.get_window_actors();
-        let targets = windowActors.filter(a => a.meta_window && a.meta_window.get_title() && a.meta_window.get_title().startsWith('Overlay'));
+        let targets = windowActors.filter(a => {
+            let win = a.meta_window;
+            if (!win || !win.get_title() || !win.get_title().startsWith('Overlay')) return false;
+            // No aplicar hacks a ventanas minimizadas u ocultas (las que estamos escondiendo)
+            if (win.minimized || win.is_hidden && win.is_hidden()) return false;
+            return true;
+        });
         
         for (let target of targets) {
             let currentWs = global.workspace_manager.get_active_workspace();
