@@ -1,0 +1,6 @@
+{
+  "name": "Overlay Click",
+  "description": "Ventana overlay que ignora clicks a menos que se presione atajo.",
+  "uuid": "overlay-click@anotni.xyz",
+  "shell-version": ["45", "46", "47", "48", "49", "50"]
+}

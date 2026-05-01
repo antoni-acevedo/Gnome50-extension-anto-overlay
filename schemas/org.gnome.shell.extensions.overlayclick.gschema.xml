@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.overlayclick" path="/org/gnome/shell/extensions/overlayclick/">
+    <key name="toggle-shortcut" type="as">
+      <default><![CDATA[['<Super><Alt>o']]]></default>
+      <summary>Toggle Click-Through</summary>
+    </key>
+    <key name="url" type="s">
+      <default>'https://www.google.com'</default>
+      <summary>URL del navegador overlay</summary>
+    </key>
+    <key name="opacity" type="d">
+      <default>1.0</default>
+      <summary>Opacidad del navegador</summary>
+    </key>
+  </schema>
+</schemalist>
